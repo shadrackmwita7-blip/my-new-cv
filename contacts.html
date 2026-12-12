@@ -69,5 +69,51 @@
 
     <p class="thanks">Thank you for visiting my portfolio. Feel free to contact me anytime.</p>
 
+    <script>
+function validateForm() {
+  // Get the values and remove spaces
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var subject = document.getElementById("subject").value.trim();
+  var message = document.getElementById("message").value.trim();
+  var error = document.getElementById("errorMsg");
+
+  // 1. Check Name
+  if (name == "") {
+    error.innerHTML = "Please enter your Name!";
+    document.getElementById("name").focus();
+    document.getElementById("name").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // 2. Check Email - empty or no @
+  if (email == "" || email.indexOf("@") == -1 || email.indexOf(".") == -1) {
+    error.innerHTML = "Please enter a valid E-mail address!";
+    document.getElementById("email").focus();
+    document.getElementById("email").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // 3. Check Subject
+  if (subject == "") {
+    error.innerHTML = "Please enter Message Subject!";
+    document.getElementById("subject").focus();
+    document.getElementById("subject").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // 4. Check Message
+  if (message == "") {
+    error.innerHTML = "Please enter your Message!";
+    document.getElementById("message").focus();
+    document.getElementById("message").scrollIntoView();
+    return false; // DO NOT SEND
+  }
+
+  // If everything is filled - allow to send
+  alert("Thank you " + name + "! Your message has been sent successfully.");
+  return true;
+}
+</script>
 </body>
 </html>
